@@ -1,0 +1,4 @@
+User-agent: *
+ Allow: /
+
+Sitemap: https://lics-create.github.io/sam-triple-occasions/sitemap.xml

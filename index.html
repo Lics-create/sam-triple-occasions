@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Complexe Sam Triple Occasions — Événements &amp; Boutique</title>
+<meta name="description" content="Complexe Sam Triple Occasions : mariages, anniversaires, événements. Et notre boutique : mode, chaussures, sacs et accessoires.">
+<meta name="theme-color" content="#17120a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sam Triple">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+[hidden]{display:none !important}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+:root{--gold:#B58A2B;--gold2:#E0BE6A;--ink:#17120a;--cream:#FBF8F1;--bg:#F1EBDD;--line:#E8DEC8;--muted:#7c7261;--white:#fff;--r:18px}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;-webkit-font-smoothing:antialiased}
+.app{max-width:480px;margin:0 auto;background:var(--cream);min-height:100vh;padding-bottom:92px;position:relative;box-shadow:0 0 40px rgba(0,0,0,.08)}
+header.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:10px 14px;background:rgba(251,248,241,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-logo{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:#fff}
+.top-brand{flex:1;display:flex;flex-direction:column;line-height:1.15}
+.top-brand strong{font-family:Georgia,"Times New Roman",serif;font-size:15px;letter-spacing:.6px}
+.top-brand span{font-size:11px;color:var(--muted);letter-spacing:.4px}
+.cart-btn{position:relative;width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center}
+.cart-btn svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cart-badge{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--gold);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.view{display:none;padding:14px 14px 10px}
+.view.active{display:block}
+.hero{background:radial-gradient(120% 110% at 50% 0%,#2b2412 0%,#17120a 60%);color:#fff;border-radius:24px;padding:26px 20px 22px;text-align:center;border:1px solid #3a3018;box-shadow:0 14px 30px rgba(23,18,10,.25)}
+.hero-emblem{width:92px;height:92px;border-radius:22px;background:#fff;padding:4px;box-shadow:0 0 0 3px rgba(224,190,106,.45)}
+.hero-kicker{margin-top:12px;font-size:11px;letter-spacing:4px;color:var(--gold2)}
+.hero h1{margin:4px 0 2px;font-family:Georgia,"Times New Roman",serif;font-size:30px;line-height:1.1;color:var(--gold2);letter-spacing:.5px}
+.hero-sub{margin:0;font-size:12.5px;letter-spacing:1.4px;text-transform:uppercase;color:#e9dfc8}
+.hero-txt{margin:12px 6px 16px;font-size:14px;color:#d9d2c2}
+.hero-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{border:0;border-radius:14px;padding:12px 16px;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:active{transform:scale(.98)}
+.btn-sm{padding:8px 12px;font-size:13px;border-radius:11px}
+.btn-gold{background:linear-gradient(135deg,#E0BE6A,#B58A2B);color:#1d1608}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.btn-outline-light{background:transparent;border:1px solid rgba(224,190,106,.6);color:#f1e3bd}
+.btn-wa{background:#25D366;color:#06331a;width:100%}
+.install-banner{display:flex;align-items:center;gap:10px;justify-content:space-between;background:#fff;border:1px dashed var(--gold);border-radius:16px;padding:12px 14px;margin-top:14px}
+.install-banner div{display:flex;flex-direction:column;font-size:12px;color:var(--muted)}
+.install-banner strong{font-size:14px;color:var(--ink)}
+.block{margin-top:22px}
+.block-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+h2{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:20px;letter-spacing:.2px}
+.link{background:none;border:0;color:var(--gold);font-weight:700;font-size:13px;padding:4px;font-family:inherit}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:600;color:var(--ink);font-family:inherit;white-space:nowrap}
+.chip.active{background:var(--ink);color:var(--gold2);border-color:var(--ink)}
+.service-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.service-card{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;font-family:inherit;color:var(--ink);cursor:pointer}
+.service-card .svc-ico{font-size:22px}
+.service-card strong{font-size:15px;margin-top:6px}
+.service-card small{font-size:11.5px;color:var(--muted)}
+.rail{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail .p-card{flex:0 0 150px}
+.note-card{background:#F7EFD8;border:1px solid #e7d7a8;border-radius:14px;padding:12px 14px;font-size:12.5px;color:#5c4a1c}
+.note-card strong{display:block;font-size:13.5px;margin-bottom:2px}
+.note-card p{margin:0}
+.page-head{margin:4px 2px 14px}
+.page-head h1{margin:0 0 4px;font-family:Georgia,"Times New Roman",serif;font-size:26px}
+.page-head p{margin:0;font-size:13.5px;color:var(--muted)}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.form{display:flex;flex-direction:column;gap:12px}
+.form label,.name-field{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600;color:#4b4334}
+input,select,textarea{font-family:inherit;font-size:15px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:#FDFBF6;color:var(--ink);width:100%}
+textarea{resize:vertical}
+.form-note{margin:0;font-size:11.5px;color:var(--muted);text-align:center}
+.check-list{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.check-list li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 12px 11px 38px;font-size:13.5px;position:relative}
+.check-list li:before{content:"✓";position:absolute;left:13px;top:10px;color:var(--gold);font-weight:800}
+.search-wrap{margin-bottom:10px}
+.search-wrap input{border-radius:999px;padding:12px 16px}
+.results-count{font-size:12px;color:var(--muted);margin:4px 2px 8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.p-card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer}
+.p-media{position:relative;aspect-ratio:1/1;background:#f4efe4}
+.p-media img{width:100%;height:100%;object-fit:cover;display:block}
+.badge{position:absolute;top:8px;left:8px;background:var(--ink);color:var(--gold2);font-size:10px;font-weight:800;letter-spacing:.8px;padding:4px 8px;border-radius:8px}
+.badge.promo{background:#b3261e;color:#fff}
+.p-body{padding:10px 10px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.p-name{font-size:13.5px;font-weight:700;line-height:1.25}
+.p-price{display:flex;align-items:baseline;gap:6px}
+.p-price strong{color:var(--gold);font-size:15px}
+.p-price s{color:var(--muted);font-size:11px}
+.p-add{margin-top:auto;width:100%}
+.empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:36px 16px;color:var(--muted)}
+.empty span{font-size:44px}
+.empty strong{color:var(--ink);font-size:17px}
+.empty p{margin:0 0 10px;font-size:13px}
+.cart-list{display:flex;flex-direction:column;gap:10px}
+.cart-item{display:flex;gap:10px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px}
+.cart-item img{width:64px;height:64px;border-radius:12px;object-fit:cover;background:#f4efe4}
+.ci-main{flex:1;min-width:0}
+.ci-name{font-size:13.5px;font-weight:700}
+.ci-meta{font-size:11.5px;color:var(--muted)}
+.ci-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+.ci-price{font-weight:700;color:var(--gold);font-size:14px}
+.stepper{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:#FDFBF6}
+.stepper button{width:32px;height:32px;border:0;background:none;font-size:18px;font-weight:700;color:var(--ink);font-family:inherit}
+.stepper span{min-width:22px;text-align:center;font-size:14px;font-weight:700}
+.ci-remove{border:0;background:none;color:var(--muted);font-size:18px;padding:2px 4px;line-height:1}
+.cart-summary{margin-top:14px;display:flex;flex-direction:column;gap:12px}
+.total-row{display:flex;justify-content:space-between;align-items:center;font-size:15px}
+.total-row strong{font-size:20px;color:var(--gold);font-family:Georgia,serif}
+.contact-top{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:18px}
+.contact-logo{width:170px;border-radius:14px;margin-bottom:6px}
+.contact-top strong{font-family:Georgia,serif;font-size:19px}
+.contact-top span{font-size:12px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.contact-list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.contact-row{display:flex;gap:12px;align-items:center;text-align:left;background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 14px;font-family:inherit;color:var(--ink);cursor:pointer;text-decoration:none}
+.contact-row .ico{font-size:20px}
+.contact-row div{display:flex;flex-direction:column}
+.contact-row small{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px}
+.contact-row strong{font-size:14px}
+.contact-actions{display:flex;gap:10px;margin-top:12px}
+.contact-actions .btn{flex:1}
+.install-help{margin-top:16px}
+.install-help h2{font-size:18px;margin-bottom:8px}
+.install-help p{font-size:13px;margin:0 0 8px;color:#4b4334}
+.foot-note{text-align:center;font-size:11px;color:var(--muted);margin:18px 0 4px}
+.tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:40}
+.tab{display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;font-family:inherit;font-size:10.5px;color:var(--muted);padding:6px 2px;position:relative}
+.tab svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tab.active{color:var(--gold);font-weight:700}
+.tab .tab-badge{position:absolute;top:0;right:calc(50% - 20px);background:var(--gold);color:#fff;font-size:9.5px;font-weight:800;min-width:16px;height:16px;border-radius:8px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.overlay{position:fixed;inset:0;z-index:60;background:rgba(23,18,10,.55);display:flex;justify-content:center;align-items:flex-end}
+.sheet{width:100%;max-width:480px;max-height:94vh;overflow:auto;background:var(--cream);border-radius:24px 24px 0 0;animation:up .22s ease}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.sheet-bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:12px 14px;background:rgba(251,248,241,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font-size:14px;font-weight:700}
+.sheet-bar button{border:1px solid var(--line);background:#fff;border-radius:12px;width:38px;height:38px;font-size:18px;line-height:1}
+.carousel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:#fff}
+.carousel::-webkit-scrollbar{display:none}
+.carousel .slide{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:1/1}
+.carousel img,.carousel video{width:100%;height:100%;object-fit:cover;display:block}
+.dots{display:flex;justify-content:center;gap:6px;padding:10px 0 0}
+.dot{width:8px;height:8px;border-radius:50%;background:#d8cdb4}
+.dot.active{background:var(--gold);width:20px;border-radius:5px}
+.sheet-body{padding:14px 16px 29px}
+.sheet-body h2{font-size:24px;margin:2px 0 4px}
+.detail-price{display:flex;align-items:baseline;gap:10px;margin:2px 0 10px}
+.detail-price strong{font-size:24px;color:var(--gold);font-family:Georgia,serif}
+.detail-price s{color:var(--muted)}
+.sheet-body p{margin:0 0 12px;font-size:14px;color:#4b4334}
+.label{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;display:block;margin-bottom:6px}
+.qty-row{display:flex;align-items:center;justify-content:space-between;margin:12px 0}
+.qty-row .label{margin:0}
+.detail-actions{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.detail-actions .btn{padding:14px}
+#detail-video{width:100%;border-radius:14px;margin:6px 0 14px;background:#000;max-height:420px}
+#toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:11px 16px;border-radius:12px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:80;max-width:90%;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.copy-msg{width:100%;border-radius:12px;border:1px solid var(--line);padding:12px;font-size:13px;background:#FDFBF6;color:var(--ink);min-height:180px;font-family:inherit}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+<img src="icons/icon-192.png" alt="Logo Sam Triple Occasions" class="top-logo">
+<div class="top-brand"><strong>SAM TRIPLE OCCASIONS</strong><span>Événements &amp; Boutique</span></div>
+<button class="cart-btn" id="btn-cart" aria-label="Panier"><svg viewBox="0 0 24 24"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span class="cart-badge" id="cart-badge">0</span></button>
+</header>
+<main>
+<section class="view active" id="view-accueil">
+<div class="hero">
+<img class="hero-emblem" src="icons/icon-192.png" alt="Emblème Sam Triple Occasions">
+<div class="hero-kicker">COMPLEXE</div>
+<h1>Sam Triple Occasions</h1>
+<p class="hero-sub">Mariages • Anniversaires • Événements</p>
+<p class="hero-txt">Nous organisons vos plus belles fêtes et nous vous habillons de la tête aux pieds.</p>
+<div class="hero-actions"><button class="btn btn-gold" data-go="events">Demander un devis</button><button class="btn btn-outline-light" data-go="boutique">Voir la boutique</button></div>
+</div>
+<div class="install-banner" id="install-banner" hidden><div><strong>Installer l'application</strong><span>Sur votre téléphone, avec son icône.</span></div><button class="btn btn-dark btn-sm" id="btn-install">Installer</button></div>
+<div class="block"><div class="block-head"><h2>Explorer</h2></div><div class="chips" id="home-cats"></div></div>
+<div class="block"><div class="block-head"><h2>Nos événements</h2></div>
+<div class="service-grid">
+<button class="service-card" data-event="Mariage"><span class="svc-ico">💍</span><strong>Mariage</strong><small>Décoration, salle, réception</small></button>
+<button class="service-card" data-event="Anniversaire"><span class="svc-ico">🎂</span><strong>Anniversaire</strong><small>Fête, gâteau, ambiance</small></button>
+<button class="service-card" data-event="Baptême"><span class="svc-ico">🍼</span><strong>Baptême</strong><small>Belle journée en famille</small></button>
+<button class="service-card" data-event="Événement d'entreprise"><span class="svc-ico">🏢</span><strong>Entreprise</strong><small>Séminaires, lancements</small></button>
+</div></div>
+<div class="block"><div class="block-head"><h2>Nouveautés boutique</h2><button class="link" data-go="boutique">Tout voir</button></div><div class="rail" id="home-rail"></div></div>
+<div class="block"><div class="note-card"><strong>Version de démonstration</strong><p>Les photos et les prix sont des exemples : chaque article recevra ses vraies photos, sa vidéo et son prix.</p></div></div>
+</section>
+
+<section class="view" id="view-events">
+<div class="page-head"><h1>Votre événement</h1><p>Mariage, anniversaire, baptême ou autre : dites-nous ce qu'il vous faut, nous vous répondons avec un devis.</p></div>
+<form class="form card" id="devis-form">
+<label>Type d'événement<select id="devis-type"><option>Mariage</option><option>Anniversaire</option><option>Baptême</option><option>Événement d'entreprise</option><option>Autre</option></select></label>
+<label>Date (si connue)<input type="date" id="devis-date"></label>
+<label>Nombre d'invités<input type="number" id="devis-invites" min="0" inputmode="numeric" placeholder="Ex. 150"></label>
+<label>Votre message<textarea id="devis-msg" rows="3" placeholder="Lieu, décoration, chaises, traiteur..."></textarea></label>
+<button type="submit" class="btn btn-wa">Envoyer sur WhatsApp</button>
+<p class="form-note">Le message part directement dans la conversation WhatsApp du complexe.</p>
+</form>
+<div class="block"><h2>Ce que nous pouvons prévoir</h2><ul class="check-list"><li>Organisation complète de votre fête</li><li>Décoration et mise en scène de la salle</li><li>Mobilier : chaises, tables, bâches</li><li>Animation et sonorisation</li></ul></div>
+</section>
+
+<section class="view" id="view-boutique">
+<div class="page-head"><h1>La boutique</h1><p>Articles neufs venus de Chine : mode, chaussures, sacs et accessoires.</p></div>
+<div class="search-wrap"><input id="search" type="search" placeholder="Rechercher un article..."></div>
+<div class="chips" id="shop-cats"></div>
+<div class="results-count" id="results-count"></div>
+<div class="grid" id="grid"></div>
+<div class="block"><div class="note-card"><strong>Photos et prix de démonstration</strong><p>Chaque article affichera ses propres photos, sa vidéo et son prix.</p></div></div>
+</section>
+
+<section class="view" id="view-panier">
+<div class="page-head"><h1>Mon panier</h1></div>
+<div id="cart-empty" class="empty"><span>🛒</span><strong>Votre panier est vide.</strong><p>Parcourez la boutique et ajoutez les articles qui vous plaisent.</p><button class="btn btn-gold" data-go="boutique">Voir la boutique</button></div>
+<div id="cart-content" hidden>
+<div id="cart-list" class="cart-list"></div>
+<div class="cart-summary card">
+<label class="name-field">Votre nom ou quartier (facultatif)<input id="client-name" type="text" placeholder="Ex. Dossou, Godomey"></label>
+<div class="total-row"><span>Total</span><strong id="cart-total">0 FCFA</strong></div>
+<button class="btn btn-wa" id="btn-order">Commander sur WhatsApp</button>
+<p class="form-note">La disponibilité, la livraison et le paiement sont confirmés sur WhatsApp.</p>
+</div></div>
+</section>
+
+<section class="view" id="view-contact">
+<div class="contact-top card"><img class="contact-logo" src="logo_full.png" alt="Logo Complexe Sam Triple Occasions"><strong>Complexe Sam Triple Occasions</strong><span>Mariages • Anniversaires • Événements</span></div>
+<div class="contact-list">
+<a class="contact-row" id="row-adresse" href="https://www.google.com/maps/search/?api=1&query=Complexe%20Sam%20Triple%20Occasions%20Abomey-Calavi" target="_blank" rel="noopener"><span class="ico">📍</span><div><small>Adresse</small><strong id="txt-adresse">Abomey-Calavi, Bénin</strong></div></a>
+<div class="contact-row"><span class="ico">🕘</span><div><small>Horaires</small><strong id="txt-horaires">Lundi – Samedi : 8h – 20h</strong></div></div>
+</div>
+<div class="contact-actions"><button class="btn btn-wa" id="btn-wa-contact">WhatsApp</button><button class="btn btn-dark" id="btn-call">Appeler</button></div>
+<div class="block card install-help"><h2>Installer l'application</h2><p><strong>Android :</strong> menu ⋮ du navigateur, puis « Ajouter à l'écran d'accueil » ou « Installer l'application ».</p><p><strong>iPhone :</strong> bouton Partager, puis « Sur l'écran d'accueil ».</p><button class="btn btn-dark" id="btn-install-2">Installer maintenant</button></div>
+<p class="foot-note">Application créée par LICS PROD.</p>
+</section>
+</main>
+
+<nav class="tabbar" id="tabbar">
+<button class="tab active" data-nav="accueil"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Accueil</button>
+<button class="tab" data-nav="events"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>Événements</button>
+<button class="tab" data-nav="boutique"><svg viewBox="0 0 24 24"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>Boutique</button>
+<button class="tab" data-nav="panier"><svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.4 12.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L21 7H6"/></svg>Panier<span class="tab-badge" id="tab-badge" hidden>0</span></button>
+<button class="tab" data-nav="contact"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.4 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>Contact</button>
+</nav>
+</div>
+
+<div class="overlay" id="detail" hidden><div class="sheet">
+<div class="sheet-bar"><button id="detail-close" aria-label="Fermer">←</button><span>Détail de l'article</span></div>
+<div class="carousel" id="carousel"></div>
+<div class="dots" id="dots"></div>
+<div class="sheet-body">
+<span class="badge" id="detail-badge" hidden style="position:static;display:inline-block;margin-bottom:6px"></span>
+<h2 id="detail-name"></h2>
+<div class="detail-price"><strong id="detail-price"></strong><s id="detail-old" hidden></s></div>
+<p id="detail-desc"></p>
+<div id="detail-video-wrap" hidden></div>
+<div id="detail-size-wrap" hidden><span class="label">Taille</span><div class="chips" id="detail-sizes"></div></div>
+<div class="qty-row"><span class="label">Quantité</span><div class="stepper"><button id="q-minus" aria-label="Moins">−</button><span id="q-val">1</span><button id="q-plus" aria-label="Plus">+</button></div></div>
+<div class="detail-actions"><button class="btn btn-gold" id="detail-add">Ajouter au panier</button><button class="btn btn-wa" id="detail-order">Commander cet article</button></div>
+</div></div></div>
+
+<div class="overlay" id="copyui" hidden><div class="sheet">
+<div class="sheet-bar"><button id="copy-close" aria-label="Fermer">←</button><span>Message prêt à envoyer</span></div>
+<div class="sheet-body">
+<p id="copy-note" style="font-size:13px;color:#4b4334">Le numéro WhatsApp du complexe n'est pas encore renseigné. Copiez ce message et envoyez-le sur WhatsApp.</p>
+<textarea class="copy-msg" id="copy-text" readonly></textarea>
+<div class="detail-actions"><button class="btn btn-gold" id="copy-btn">Copier le message</button><button class="btn btn-ghost" id="copy-close-2">Fermer</button></div>
+</div></div></div>
+<div id="toast"></div>
+<script>
+var CONFIG = { whatsapp: "", tel: "", adresse: "Abomey-Calavi, Bénin", horaires: "Lundi – Samedi : 8h – 20h" };
+
+var IMG = {"img/baskets_1.svg":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%20600%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23f6f1e7%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23e7dcc4%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22url(%23g)%22%2F%3E%0A%3Ccircle%20cx%3D%22300%22%20cy%3D%22270%22%20r%3D%22170%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.55%22%2F%3E%0A%3Ctext%20x%3D%22300%22%20y%3D%22345%22%20font-size%3D%22210%22%20text-anchor%3D%22middle%22%20font-family%3D%22'Noto%20Color%20Emoji'%2C'Apple%20Color%20Emoji'%2C'Segoe%20UI%20Emoji'%2Csans-serif%22%3E%F0%9F%91%9F%3C%2Ftext%3E%0A%3Ctext%20x%3D%22300%22%20y%3D%22500%22%20font-size%3D%2226%22%20text-anchor%3D%22middle%22%20fill%3D%22%237a5a1e%22%20opacity%3D%220.8%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EBASKETS%20BLANCHES%3C%2Ftext%3E%0A%3Ctext%20x%3D%22300%22%20y%3D%22540%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22%237a5a1e%22%20opacity%3D%220.65%22%20font-family%3D%22Arial%2C%20sans-serif%22%3EPhoto%20de%20d%C3%A9monstration%3C%2Ftext%3E%0A%3C%2Fsvg%3E","img/baskets_2.svg":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%20600%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23f6f1e7%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23e7dcc4%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22url(%23g)%22%2F%3E%0A%3Ccircle%20cx%3D%22300%22%20cy%3D%22270%22%20r%3D%22170%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.55%22%2F%3E%0A%3Ctext%20x%3D%22300%22%20y%3D%22345%22%20font-size%3D%22210%22%20text-anchor%3D%22middle%22%20font-family%3D%22'Noto%20Color%20Emoji'%2C'Apple%20Color%20Emoji'%2C'Segoe%20UI%20Emoji'%2Csans-serif%22%3E%F0%9F%91%9F%3C%2Ftext%3E%0A%3Ctext%20x%3D%22300%22%20y%3D%22500%22%20font-size%3D%2226%22%20text-anchor%3D%22middle%22%20fill%3D%22%237a5a1e%22%20opacity%3D%220.8%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EBASKETS%20%E2%80%93%20AUTRE%20VUE%3C%2Ftext%3E%0A%3Ctext%20x%3D%22300%22%20y%3D%22540%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22%237a5a1e%22%20opacity%3D%220.65%22%20font-family%3D%22Arial%2C%20sans-serif%22%3EPhoto%20de%20d%C3%A9monstration%3C%2Ftext%3E%0A%3C%2Fsvg%3E","img/chemise_homme_1.svg":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%20600%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23eef3fb%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d5e2f7%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22url(%23g)%22%2F%3E%0A%3Ccircle%20cx%3D%22300%22%20cy%3D%22270%22%20r%3D%22170%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.55%22%2F%3E%0A%3Ctext%20x%3D%22300%22%20y%3D%22345%22%20font-size%3D%22210%22%20text-anchor%3D%22middle%22%20font-family%3D%22'Noto%20Color%20Emoji'%2C'Apple%20Color%20Emoji'%2C'Segoe%20UI%20Emoji'%2Csans-serif%22%3E%F0%9F%91%94%3C%2Ftext%3E%0A%3Ctext%20x%3D%22300%22%20y%3D%22500%22%20font-size%3D%2226%22%20text-anchor%3D%22middle%22%20fill%3D%22%232c4a7c%22%20opacity%3D%220.8%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3ECHEMISE%20HOMME%3C%2Ftext%3E%0A%3Ctext%20x%3D%22300%22%20y%3D%22540%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22%232c4a7c%22%20opacity%3D%220.65%22%20font-family%3D%22Arial%2C%20sans-serif%22%3EPhoto%20de%20d%C3%A9monstration%3C%2Ftext%3E%0A%3C%2Fsvg%3E","img/deco_table_1.svg":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%20600%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23eefaf3%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23cdeedb%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22url(%23g)%22%2F%3E%0A%3Ccircle%20cx%3D%22300%22%20cy%3D%22270%22%20r%3D%22170%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.55%22%2F%3E%0A%3Ctext%20x%3D%22300%22%20y%3D%22345%22%20font-size%3D%22210%22%20text-anchor%3D%22middle%22%20font-family%3D%22'Noto%20Color%20Emoji'%2C'Apple%20Color%20Emoji'%2C'Segoe%20UI%20Emoji'%2Csans-serif%22%3E%F0%9F%95%AF%EF%B8%8F%3C%2Ftext%3E%0A%3Ctext%20x%3D%22300%22%20y%3D%22500%22%20font-size%3D%2226%22%20text-anchor%3D%22middle%22%20fill%3D%22%231f6b45%22%20opacity%3D%220.8%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3ED%C3%89CO%20DE%20TABLE%3C%2Ftext%3E%0A%3Ctext%20x%3D%22300%22%20y%3D%22540%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22%231f6b45%22%20opacity%3D%220.65%22%20font-family%3D%22Arial%2C%20sans-serif%22%3EPhoto%20de%20d%C3%A9monstration%3C%2Ftext%3E%0A%3C%2Fsvg%3E","img/ecouteurs_1.svg":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%20600%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23f3eefb%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ddd0f5%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22url(%23g)%22%2F%3E%0A%3Ccircle%20cx%3D%22300%22%20cy%3D%22270%22%20r%3D%22170%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.55%22%2F%3E%0A%3Ctext%20x%3D%22300%22%20y%3D%22345%22%20font-size%3D%22210%22%20text-anchor%3D%22middle%22%20font-family%3D%22'Noto%20Color%20Emoji'%2C'Apple%20Color%20Emoji'%2C'Segoe%20UI%20Emoji'%2Csans-serif%22%3E%F0%9F%8E%A7%3C%2Ftext%3E%0A%3Ctext%20x%3D%22300%22%20y%3D%22500%22%20font-size%3D%2226%22%20text-anchor%3D%22middle%22%20fill%3D%22%235a3a8a%22%20opacity%3D%220.8%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3E%C3%89COUTEURS%20BLUETOOTH%3C%2Ftext%3E%0A%3Ctext%20x%3D%22300%22%20y%3D%22540%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22%235a3a8a%22%20opacity%3D%220.65%22%20font-family%3D%22Arial%2C%20sans-serif%22%3EPhoto%20de%20d%C3%A9monstration%3C%2Ftext%3E%0A%3C%2Fsvg%3E","img/ensemble_satin_1.svg":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%20600%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fdf1f4%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f7d9e0%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22url(%23g)%22%2F%3E%0A%3Ccircle%20cx%3D%22300%22%20cy%3D%22270%22%20r%3D%22170%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.55%22%2F%3E%0A%3Ctext%20x%3D%22300%22%20y%3D%22345%22%20font-size%3D%22210%22%20text-anchor%3D%22middle%22%20font-family%3D%22'Noto%20Color%20Emoji'%2C'Apple%20Color%20Emoji'%2C'Segoe%20UI%20Emoji'%2Csans-serif%22%3E%F0%9F%A5%BB%3C%2Ftext%3E%0A%3Ctext%20x%3D%22300%22%20y%3D%22500%22%20font-size%3D%2226%22%20text-anchor%3D%22middle%22%20fill%3D%22%23b3325a%22%20opacity%3D%220.8%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EENSEMBLE%20SATIN%3C%2Ftext%3E%0A%3Ctext%20x%3D%22300%22%20y%3D%22540%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22%23b3325a%22%20opacity%3D%220.65%22%20font-family%3D%22Arial%2C%20sans-serif%22%3EPhoto%20de%20d%C3%A9monstration%3C%2Ftext%3E%0A%3C%2Fsvg%3E","img/ensemble_satin_2.svg":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%20600%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fdf1f4%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f7d9e0%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22url(%23g)%22%2F%3E%0A%3Ccircle%20cx%3D%22300%22%20cy%3D%22270%22%20r%3D%22170%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.55%22%2F%3E%0A%3Ctext%20x%3D%22300%22%20y%3D%22345%22%20font-size%3D%22210%22%20text-anchor%3D%22middle%22%20font-family%3D%22'Noto%20Color%20Emoji'%2C'Apple%20Color%20Emoji'%2C'Segoe%20UI%20Emoji'%2Csans-serif%22%3E%F0%9F%A5%BB%3C%2Ftext%3E%0A%3Ctext%20x%3D%22300%22%20y%3D%22500%22%20font-size%3D%2226%22%20text-anchor%3D%22middle%22%20fill%3D%22%23b3325a%22%20opacity%3D%220.8%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EENSEMBLE%20SATIN%20%E2%80%93%20D%C3%89TAIL%3C%2Ftext%3E%0A%3Ctext%20x%3D%22300%22%20y%3D%22540%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22%23b3325a%22%20opacity%3D%220.65%22%20font-family%3D%22Arial%2C%20sans-serif%22%3EPhoto%20de%20d%C3%A9monstration%3C%2Ftext%3E%0A%3C%2Fsvg%3E","img/jogging_homme_1.svg":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%20600%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23eef3fb%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d5e2f7%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22url(%23g)%22%2F%3E%0A%3Ccircle%20cx%3D%22300%22%20cy%3D%22270%22%20r%3D%22170%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.55%22%2F%3E%0A%3Ctext%20x%3D%22300%22%20y%3D%22345%22%20font-size%3D%22210%22%20text-anchor%3D%22middle%22%20font-family%3D%22'Noto%20Color%20Emoji'%2C'Apple%20Color%20Emoji'%2C'Segoe%20UI%20Emoji'%2Csans-serif%22%3E%F0%9F%A7%A5%3C%2Ftext%3E%0A%3Ctext%20x%3D%22300%22%20y%3D%22500%22%20font-size%3D%2226%22%20text-anchor%3D%22middle%22%20fill%3D%22%232c4a7c%22%20opacity%3D%220.8%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EENSEMBLE%20JOGGING%3C%2Ftext%3E%0A%3Ctext%20x%3D%22300%22%20y%3D%22540%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22%232c4a7c%22%20opacity%3D%220.65%22%20font-family%3D%22Arial%2C%20sans-serif%22%3EPhoto%20de%20d%C3%A9monstration%3C%2Ftext%3E%0A%3C%2Fsvg%3E","img/montre_1.svg":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%20600%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23f3eefb%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ddd0f5%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22url(%23g)%22%2F%3E%0A%3Ccircle%20cx%3D%22300%22%20cy%3D%22270%22%20r%3D%22170%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.55%22%2F%3E%0A%3Ctext%20x%3D%22300%22%20y%3D%22345%22%20font-size%3D%22210%22%20text-anchor%3D%22middle%22%20font-family%3D%22'Noto%20Color%20Emoji'%2C'Apple%20Color%20Emoji'%2C'Segoe%20UI%20Emoji'%2Csans-serif%22%3E%E2%8C%9A%3C%2Ftext%3E%0A%3Ctext%20x%3D%22300%22%20y%3D%22500%22%20font-size%3D%2226%22%20text-anchor%3D%22middle%22%20fill%3D%22%235a3a8a%22%20opacity%3D%220.8%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EMONTRE%20ACIER%3C%2Ftext%3E%0A%3Ctext%20x%3D%22300%22%20y%3D%22540%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22%235a3a8a%22%20opacity%3D%220.65%22%20font-family%3D%22Arial%2C%20sans-serif%22%3EPhoto%20de%20d%C3%A9monstration%3C%2Ftext%3E%0A%3C%2Fsvg%3E","img/robe_fleurie_1.svg":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%20600%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fdf1f4%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f7d9e0%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22url(%23g)%22%2F%3E%0A%3Ccircle%20cx%3D%22300%22%20cy%3D%22270%22%20r%3D%22170%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.55%22%2F%3E%0A%3Ctext%20x%3D%22300%22%20y%3D%22345%22%20font-size%3D%22210%22%20text-anchor%3D%22middle%22%20font-family%3D%22'Noto%20Color%20Emoji'%2C'Apple%20Color%20Emoji'%2C'Segoe%20UI%20Emoji'%2Csans-serif%22%3E%F0%9F%91%97%3C%2Ftext%3E%0A%3Ctext%20x%3D%22300%22%20y%3D%22500%22%20font-size%3D%2226%22%20text-anchor%3D%22middle%22%20fill%3D%22%23b3325a%22%20opacity%3D%220.8%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EROBE%20FLEURIE%3C%2Ftext%3E%0A%3Ctext%20x%3D%22300%22%20y%3D%22540%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22%23b3325a%22%20opacity%3D%220.65%22%20font-family%3D%22Arial%2C%20sans-serif%22%3EPhoto%20de%20d%C3%A9monstration%3C%2Ftext%3E%0A%3C%2Fsvg%3E","img/robe_fleurie_2.svg":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%20600%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fdf1f4%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f7d9e0%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22url(%23g)%22%2F%3E%0A%3Ccircle%20cx%3D%22300%22%20cy%3D%22270%22%20r%3D%22170%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.55%22%2F%3E%0A%3Ctext%20x%3D%22300%22%20y%3D%22345%22%20font-size%3D%22210%22%20text-anchor%3D%22middle%22%20font-family%3D%22'Noto%20Color%20Emoji'%2C'Apple%20Color%20Emoji'%2C'Segoe%20UI%20Emoji'%2Csans-serif%22%3E%F0%9F%91%97%3C%2Ftext%3E%0A%3Ctext%20x%3D%22300%22%20y%3D%22500%22%20font-size%3D%2226%22%20text-anchor%3D%22middle%22%20fill%3D%22%23b3325a%22%20opacity%3D%220.8%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EROBE%20FLEURIE%20%E2%80%93%20VERSO%3C%2Ftext%3E%0A%3Ctext%20x%3D%22300%22%20y%3D%22540%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22%23b3325a%22%20opacity%3D%220.65%22%20font-family%3D%22Arial%2C%20sans-serif%22%3EPhoto%20de%20d%C3%A9monstration%3C%2Ftext%3E%0A%3C%2Fsvg%3E","img/sac_main_1.svg":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%20600%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23f3eefb%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ddd0f5%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22url(%23g)%22%2F%3E%0A%3Ccircle%20cx%3D%22300%22%20cy%3D%22270%22%20r%3D%22170%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.55%22%2F%3E%0A%3Ctext%20x%3D%22300%22%20y%3D%22345%22%20font-size%3D%22210%22%20text-anchor%3D%22middle%22%20font-family%3D%22'Noto%20Color%20Emoji'%2C'Apple%20Color%20Emoji'%2C'Segoe%20UI%20Emoji'%2Csans-serif%22%3E%F0%9F%91%9C%3C%2Ftext%3E%0A%3Ctext%20x%3D%22300%22%20y%3D%22500%22%20font-size%3D%2226%22%20text-anchor%3D%22middle%22%20fill%3D%22%235a3a8a%22%20opacity%3D%220.8%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3ESAC%20BANDOULI%C3%88RE%3C%2Ftext%3E%0A%3Ctext%20x%3D%22300%22%20y%3D%22540%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22%235a3a8a%22%20opacity%3D%220.65%22%20font-family%3D%22Arial%2C%20sans-serif%22%3EPhoto%20de%20d%C3%A9monstration%3C%2Ftext%3E%0A%3C%2Fsvg%3E","img/sac_main_2.svg":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%20600%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23f3eefb%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ddd0f5%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22url(%23g)%22%2F%3E%0A%3Ccircle%20cx%3D%22300%22%20cy%3D%22270%22%20r%3D%22170%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.55%22%2F%3E%0A%3Ctext%20x%3D%22300%22%20y%3D%22345%22%20font-size%3D%22210%22%20text-anchor%3D%22middle%22%20font-family%3D%22'Noto%20Color%20Emoji'%2C'Apple%20Color%20Emoji'%2C'Segoe%20UI%20Emoji'%2Csans-serif%22%3E%F0%9F%91%9C%3C%2Ftext%3E%0A%3Ctext%20x%3D%22300%22%20y%3D%22500%22%20font-size%3D%2226%22%20text-anchor%3D%22middle%22%20fill%3D%22%235a3a8a%22%20opacity%3D%220.8%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3ESAC%20%E2%80%93%20INT%C3%89RIEUR%3C%2Ftext%3E%0A%3Ctext%20x%3D%22300%22%20y%3D%22540%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22%235a3a8a%22%20opacity%3D%220.65%22%20font-family%3D%22Arial%2C%20sans-serif%22%3EPhoto%20de%20d%C3%A9monstration%3C%2Ftext%3E%0A%3C%2Fsvg%3E","img/sandales_1.svg":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%20600%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23f6f1e7%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23e7dcc4%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22url(%23g)%22%2F%3E%0A%3Ccircle%20cx%3D%22300%22%20cy%3D%22270%22%20r%3D%22170%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.55%22%2F%3E%0A%3Ctext%20x%3D%22300%22%20y%3D%22345%22%20font-size%3D%22210%22%20text-anchor%3D%22middle%22%20font-family%3D%22'Noto%20Color%20Emoji'%2C'Apple%20Color%20Emoji'%2C'Segoe%20UI%20Emoji'%2Csans-serif%22%3E%F0%9F%91%A0%3C%2Ftext%3E%0A%3Ctext%20x%3D%22300%22%20y%3D%22500%22%20font-size%3D%2226%22%20text-anchor%3D%22middle%22%20fill%3D%22%237a5a1e%22%20opacity%3D%220.8%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3ESANDALES%20DOR%C3%89ES%3C%2Ftext%3E%0A%3Ctext%20x%3D%22300%22%20y%3D%22540%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22%237a5a1e%22%20opacity%3D%220.65%22%20font-family%3D%22Arial%2C%20sans-serif%22%3EPhoto%20de%20d%C3%A9monstration%3C%2Ftext%3E%0A%3C%2Fsvg%3E","img/valise_1.svg":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%20600%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23eefaf3%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23cdeedb%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22url(%23g)%22%2F%3E%0A%3Ccircle%20cx%3D%22300%22%20cy%3D%22270%22%20r%3D%22170%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.55%22%2F%3E%0A%3Ctext%20x%3D%22300%22%20y%3D%22345%22%20font-size%3D%22210%22%20text-anchor%3D%22middle%22%20font-family%3D%22'Noto%20Color%20Emoji'%2C'Apple%20Color%20Emoji'%2C'Segoe%20UI%20Emoji'%2Csans-serif%22%3E%F0%9F%A7%B3%3C%2Ftext%3E%0A%3Ctext%20x%3D%22300%22%20y%3D%22500%22%20font-size%3D%2226%22%20text-anchor%3D%22middle%22%20fill%3D%22%231f6b45%22%20opacity%3D%220.8%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EVALISE%20CABINE%3C%2Ftext%3E%0A%3Ctext%20x%3D%22300%22%20y%3D%22540%22%20font-size%3D%2222%22%20text-anchor%3D%22middle%22%20fill%3D%22%231f6b45%22%20opacity%3D%220.65%22%20font-family%3D%22Arial%2C%20sans-serif%22%3EPhoto%20de%20d%C3%A9monstration%3C%2Ftext%3E%0A%3C%2Fsvg%3E"};
+function im(s){return IMG[s]||s;}
+
+var CATS = [
+  { id: "tout", nom: "Tout" },
+  { id: "femme", nom: "Mode femme", emoji: "👗" },
+  { id: "homme", nom: "Mode homme", emoji: "👔" },
+  { id: "chaussures", nom: "Chaussures", emoji: "👟" },
+  { id: "accessoires", nom: "Sacs & accessoires", emoji: "👜" },
+  { id: "maison", nom: "Maison", emoji: "🕯️" }
+];
+
+var P = [
+  { id: "robe-fleurie", nom: "Robe longue fleurie", cat: "femme", prix: 12000, ancien: 15000, badge: "PROMO", promo: true, imgs: ["img/robe_fleurie_1.svg", "img/robe_fleurie_2.svg"], video: "video/robe_fleurie.mp4", tailles: ["S", "M", "L", "XL"], desc: "Robe longue légère à imprimé floral, coupe fluide. Parfaite pour les cérémonies et les sorties." },
+  { id: "ensemble-satin", nom: "Ensemble satin 2 pièces", cat: "femme", prix: 15000, badge: "NOUVEAU", imgs: ["img/ensemble_satin_1.svg", "img/ensemble_satin_2.svg"], tailles: ["S", "M", "L", "XL"], desc: "Ensemble deux pièces en satin : haut à manches longues et pantalon fluide. Tissu brillant, tenue élégante." },
+  { id: "chemise-homme", nom: "Chemise homme slim", cat: "homme", prix: 8000, imgs: ["img/chemise_homme_1.svg"], tailles: ["M", "L", "XL", "XXL"], desc: "Chemise slim cintrée, tissu léger et respirant. Bleu ciel." },
+  { id: "jogging-homme", nom: "Ensemble jogging homme", cat: "homme", prix: 14000, badge: "NOUVEAU", imgs: ["img/jogging_homme_1.svg"], tailles: ["M", "L", "XL", "XXL"], desc: "Jogging homme : veste zippée et pantalon assorti. Confortable pour le sport comme au quotidien." },
+  { id: "baskets", nom: "Baskets blanches", cat: "chaussures", prix: 15000, imgs: ["img/baskets_1.svg", "img/baskets_2.svg"], tailles: ["38", "39", "40", "41", "42", "43", "44", "45"], desc: "Baskets blanches à semelle épaisse, très confortables. Se portent avec tout." },
+  { id: "sandales", nom: "Sandales dorées à talon", cat: "chaussures", prix: 10000, imgs: ["img/sandales_1.svg"], tailles: ["36", "37", "38", "39", "40", "41"], desc: "Sandales à talon fin, brides fines dorées. Idéales pour les fêtes et les cérémonies." },
+  { id: "sac-main", nom: "Sac à main bandoulière", cat: "accessoires", prix: 9000, imgs: ["img/sac_main_1.svg", "img/sac_main_2.svg"], desc: "Sac à main avec bandoulière ajustable et plusieurs compartiments. Couleur camel." },
+  { id: "montre", nom: "Montre acier homme", cat: "accessoires", prix: 7500, ancien: 9000, badge: "PROMO", promo: true, imgs: ["img/montre_1.svg"], desc: "Montre homme en acier inoxydable, bracelet métal, cadran bleu foncé." },
+  { id: "ecouteurs", nom: "Écouteurs Bluetooth", cat: "accessoires", prix: 5000, imgs: ["img/ecouteurs_1.svg"], desc: "Écouteurs sans fil avec boîtier de recharge. Se connectent à tous les téléphones." },
+  { id: "deco-table", nom: "Déco de table dorée (set)", cat: "maison", prix: 6000, imgs: ["img/deco_table_1.svg"], desc: "Set de décoration de table doré pour mariage et réception : chemin de table, dessous-de-plat, bougies." },
+  { id: "valise", nom: "Valise cabine rigide", cat: "maison", prix: 22000, badge: "NOUVEAU", imgs: ["img/valise_1.svg"], desc: "Valise cabine à coque rigide, roues silencieuses, serrure à code." }
+];
+
+function prod(id) { for (var i = 0; i < P.length; i++) { if (P[i].id === id) return P[i]; } return null; }
+function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " FCFA"; }
+
+var cart = {};
+try { cart = JSON.parse(localStorage.getItem("sto_cart_v1") || "{}"); } catch (e) { cart = {}; }
+function saveCart() { try { localStorage.setItem("sto_cart_v1", JSON.stringify(cart)); } catch (e) {} }
+function cartCount() { var n = 0; for (var k in cart) n += cart[k]; return n; }
+function cartTotal() { var t = 0; for (var k in cart) { var p = prod(k.split("::")[0]); if (p) t += p.prix * cart[k]; } return t; }
+
+function toast(msg) {
+  var t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(t._t);
+  t._t = setTimeout(function () { t.classList.remove("show"); }, 1900);
+}
+
+function showView(name) {
+  var vs = document.querySelectorAll(".view");
+  for (var i = 0; i < vs.length; i++) vs[i].classList.toggle("active", vs[i].id === "view-" + name);
+  var ts = document.querySelectorAll(".tab");
+  for (var j = 0; j < ts.length; j++) ts[j].classList.toggle("active", ts[j].getAttribute("data-nav") === name);
+  window.scrollTo(0, 0);
+  if (name === "panier") renderCart();
+  if (name === "boutique") renderGrid();
+}
+
+var currentCat = "tout";
+
+function renderChips() {
+  var home = document.getElementById("home-cats");
+  home.innerHTML = "";
+  CATS.forEach(function (c) {
+    if (c.id === "tout") return;
+    var b = document.createElement("button");
+    b.className = "chip";
+    b.textContent = c.emoji + " " + c.nom;
+    b.onclick = function () { currentCat = c.id; showView("boutique"); renderChips(); renderGrid(); };
+    home.appendChild(b);
+  });
+  var shop = document.getElementById("shop-cats");
+  shop.innerHTML = "";
+  CATS.forEach(function (c) {
+    var b = document.createElement("button");
+    b.className = "chip" + (c.id === currentCat ? " active" : "");
+    b.textContent = (c.emoji ? c.emoji + " " : "") + c.nom;
+    b.onclick = function () { currentCat = c.id; renderChips(); renderGrid(); };
+    shop.appendChild(b);
+  });
+}
+
+function cardHTML(p, mini) {
+  return '<article class="p-card" data-id="' + p.id + '">' +
+    '<div class="p-media"><img loading="lazy" src="' + im(p.imgs[0]) + '" alt="' + p.nom + '">' +
+    (p.badge ? '<span class="badge' + (p.promo ? ' promo' : '') + '">' + p.badge + '</span>' : '') +
+    '</div><div class="p-body"><div class="p-name">' + p.nom + '</div>' +
+    '<div class="p-price"><strong>' + fmt(p.prix) + '</strong>' + (p.ancien ? '<s>' + fmt(p.ancien) + '</s>' : '') + '</div>' +
+    (mini ? '' : '<button class="btn btn-gold btn-sm p-add" data-add="' + p.id + '">Ajouter au panier</button>') +
+    '</div></article>';
+}
+
+function renderGrid() {
+  var q = (document.getElementById("search").value || "").toLowerCase().trim();
+  var list = P.filter(function (p) { return (currentCat === "tout" || p.cat === currentCat) && (!q || p.nom.toLowerCase().indexOf(q) >= 0); });
+  document.getElementById("results-count").textContent = list.length + (list.length > 1 ? " articles" : " article");
+  document.getElementById("grid").innerHTML = list.map(function (p) { return cardHTML(p, false); }).join("");
+}
+
+function renderRail() {
+  document.getElementById("home-rail").innerHTML = P.slice(0, 6).map(function (p) { return cardHTML(p, true); }).join("");
+}
+
+function renderBadge() {
+  var n = cartCount();
+  document.getElementById("cart-badge").textContent = n;
+  var tb = document.getElementById("tab-badge");
+  tb.textContent = n;
+  tb.hidden = n === 0;
+}
+
+function addToCart(id, size, qty) {
+  var key = id + (size ? "::" + size : "");
+  cart[key] = (cart[key] || 0) + qty;
+  saveCart();
+  renderBadge();
+  toast("Ajouté au panier");
+}
+
+var detailId = null, detailQty = 1, detailSize = "";
+
+function openDetail(id) {
+  var p = prod(id);
+  if (!p) return;
+  detailId = id; detailQty = 1; detailSize = p.tailles ? p.tailles[0] : "";
+  var car = document.getElementById("carousel");
+  car.innerHTML = p.imgs.map(function (src) { return '<div class="slide"><img src="' + im(src) + '" alt="' + p.nom + '"></div>'; }).join("");
+  car.scrollLeft = 0;
+  var dots = document.getElementById("dots");
+  dots.innerHTML = p.imgs.map(function (_, i) { return '<span class="dot' + (i === 0 ? " active" : "") + '"></span>'; }).join("");
+  dots.hidden = p.imgs.length < 2;
+  var b = document.getElementById("detail-badge");
+  b.hidden = !p.badge;
+  if (p.badge) { b.textContent = p.badge; b.className = "badge" + (p.promo ? " promo" : ""); }
+  document.getElementById("detail-name").textContent = p.nom;
+  document.getElementById("detail-price").textContent = fmt(p.prix);
+  var old = document.getElementById("detail-old");
+  old.hidden = !p.ancien;
+  if (p.ancien) old.textContent = fmt(p.ancien);
+  document.getElementById("detail-desc").textContent = p.desc;
+  var vw = document.getElementById("detail-video-wrap");
+  if (p.video) {
+    vw.hidden = false;
+    vw.innerHTML = '<span class="label">Vidéo de présentation</span><video id="detail-video" controls playsinline preload="metadata" poster="' + im(p.imgs[0]) + '"><source src="' + p.video + '" type="video/mp4"></video>';
+  } else { vw.hidden = true; vw.innerHTML = ""; }
+  var sw = document.getElementById("detail-size-wrap");
+  if (p.tailles && p.tailles.length) {
+    sw.hidden = false;
+    document.getElementById("detail-sizes").innerHTML = p.tailles.map(function (s, i) { return '<button class="chip' + (i === 0 ? " active" : "") + '" data-size="' + s + '">' + s + '</button>'; }).join("");
+  } else { sw.hidden = true; }
+  document.getElementById("q-val").textContent = "1";
+  document.getElementById("detail").hidden = false;
+  document.body.style.overflow = "hidden";
+}
+
+function closeDetail() {
+  document.getElementById("detail").hidden = true;
+  document.body.style.overflow = "";
+  var v = document.getElementById("detail-video");
+  if (v) v.pause();
+}
+
+function renderCart() {
+  var listEl = document.getElementById("cart-list");
+  var keys = Object.keys(cart).filter(function (k) { return cart[k] > 0; });
+  document.getElementById("cart-empty").hidden = keys.length > 0;
+  document.getElementById("cart-content").hidden = keys.length === 0;
+  if (!keys.length) return;
+  listEl.innerHTML = keys.map(function (k) {
+    var parts = k.split("::"), p = prod(parts[0]);
+    if (!p) return "";
+    return '<div class="cart-item"><img src="' + im(p.imgs[0]) + '" alt=""><div class="ci-main">' +
+      '<div class="ci-name">' + p.nom + '</div>' +
+      '<div class="ci-meta">' + (parts[1] ? "Taille " + parts[1] + " · " : "") + fmt(p.prix) + " l'unité</div>" +
+      '<div class="ci-bottom"><div class="stepper"><button data-dec="' + k + '">−</button><span>' + cart[k] + '</span><button data-inc="' + k + '">+</button></div>' +
+      '<span class="ci-price">' + fmt(p.prix * cart[k]) + '</span></div></div>' +
+      '<button class="ci-remove" data-del="' + k + '" aria-label="Retirer">✕</button></div>';
+  }).join("");
+  document.getElementById("cart-total").textContent = fmt(cartTotal());
+}
+
+function buildOrderMessage() {
+  var lines = ["Bonjour Complexe Sam Triple Occasions 👋", "", "Je souhaite commander :"];
+  var keys = Object.keys(cart).filter(function (k) { return cart[k] > 0; });
+  keys.forEach(function (k, i) {
+    var parts = k.split("::"), p = prod(parts[0]);
+    if (!p) return;
+    lines.push((i + 1) + ". " + p.nom + (parts[1] ? " (taille " + parts[1] + ")" : "") + " × " + cart[k] + " — " + fmt(p.prix * cart[k]));
+  });
+  lines.push("", "Total : " + fmt(cartTotal()));
+  var nom = document.getElementById("client-name").value.trim();
+  if (nom) lines.push("Nom / quartier : " + nom);
+  lines.push("", "Merci de me confirmer la disponibilité.");
+  return lines.join("\n");
+}
+
+function waSend(msg) {
+  if (CONFIG.whatsapp) {
+    window.open("https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(msg), "_blank");
+  } else {
+    document.getElementById("copy-text").value = msg;
+    document.getElementById("copyui").hidden = false;
+  }
+}
+
+document.addEventListener("click", function (e) {
+  var t = e.target;
+  var el;
+  if ((el = t.closest("[data-add]"))) { e.stopPropagation(); addToCart(el.getAttribute("data-add"), "", 1); return; }
+  if ((el = t.closest("[data-inc]"))) { var k = el.getAttribute("data-inc"); cart[k]++; saveCart(); renderBadge(); renderCart(); return; }
+  if ((el = t.closest("[data-dec]"))) { var k2 = el.getAttribute("data-dec"); cart[k2]--; if (cart[k2] <= 0) delete cart[k2]; saveCart(); renderBadge(); renderCart(); return; }
+  if ((el = t.closest("[data-del]"))) { delete cart[el.getAttribute("data-del")]; saveCart(); renderBadge(); renderCart(); return; }
+  if ((el = t.closest("[data-go]"))) { showView(el.getAttribute("data-go")); return; }
+  if ((el = t.closest("[data-nav]"))) { showView(el.getAttribute("data-nav")); return; }
+  if ((el = t.closest(".service-card"))) {
+    var ty = el.getAttribute("data-event");
+    var sel = document.getElementById("devis-type");
+    for (var i = 0; i < sel.options.length; i++) { if (sel.options[i].value === ty) sel.selectedIndex = i; }
+    showView("events");
+    return;
+  }
+  if ((el = t.closest(".p-card"))) { openDetail(el.getAttribute("data-id")); return; }
+});
+
+document.getElementById("btn-cart").onclick = function () { showView("panier"); };
+document.getElementById("detail-close").onclick = closeDetail;
+document.getElementById("detail").addEventListener("click", function (e) { if (e.target === this) closeDetail(); });
+document.getElementById("detail-sizes").addEventListener("click", function (e) {
+  var b = e.target.closest("[data-size]");
+  if (!b) return;
+  detailSize = b.getAttribute("data-size");
+  var all = this.querySelectorAll(".chip");
+  for (var i = 0; i < all.length; i++) all[i].classList.toggle("active", all[i] === b);
+});
+document.getElementById("q-minus").onclick = function () { if (detailQty > 1) { detailQty--; document.getElementById("q-val").textContent = detailQty; } };
+document.getElementById("q-plus").onclick = function () { detailQty++; document.getElementById("q-val").textContent = detailQty; };
+document.getElementById("detail-add").onclick = function () { addToCart(detailId, (prod(detailId).tailles ? detailSize : ""), detailQty); closeDetail(); };
+document.getElementById("detail-order").onclick = function () {
+  var p = prod(detailId);
+  var m = "Bonjour Complexe Sam Triple Occasions 👋\n\nJe souhaite commander :\n• " + p.nom + (p.tailles ? " (taille " + detailSize + ")" : "") + " × " + detailQty + " — " + fmt(p.prix * detailQty) + "\n\nMerci de me confirmer la disponibilité.";
+  closeDetail();
+  waSend(m);
+};
+document.getElementById("carousel").addEventListener("scroll", function () {
+  var i = Math.round(this.scrollLeft / this.clientWidth);
+  var ds = document.querySelectorAll("#dots .dot");
+  for (var j = 0; j < ds.length; j++) ds[j].classList.toggle("active", j === i);
+});
+document.getElementById("search").addEventListener("input", renderGrid);
+document.getElementById("btn-order").onclick = function () { if (cartCount() > 0) waSend(buildOrderMessage()); };
+
+document.getElementById("devis-form").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var type = document.getElementById("devis-type").value;
+  var date = document.getElementById("devis-date").value;
+  var inv = document.getElementById("devis-invites").value;
+  var msg = document.getElementById("devis-msg").value.trim();
+  var lines = ["Bonjour Complexe Sam Triple Occasions 👋", "", "Je vous contacte pour un événement.", "Type : " + type];
+  if (date) { var d = date.split("-"); lines.push("Date : " + d[2] + "/" + d[1] + "/" + d[0]); }
+  if (inv) lines.push("Invités : " + inv);
+  if (msg) lines.push("Détails : " + msg);
+  lines.push("", "Pouvez-vous me faire un devis ?");
+  waSend(lines.join("\n"));
+});
+
+document.getElementById("btn-wa-contact").onclick = function () { waSend("Bonjour Complexe Sam Triple Occasions 👋 J'ai une question."); };
+document.getElementById("btn-call").onclick = function () { if (CONFIG.tel) { window.location.href = "tel:" + CONFIG.tel; } else { toast("Numéro de téléphone à confirmer"); } };
+document.getElementById("copy-close").onclick = function () { document.getElementById("copyui").hidden = true; };
+document.getElementById("copy-close-2").onclick = function () { document.getElementById("copyui").hidden = true; };
+document.getElementById("copyui").addEventListener("click", function (e) { if (e.target === this) this.hidden = true; });
+document.getElementById("copy-btn").onclick = function () {
+  var ta = document.getElementById("copy-text");
+  ta.select();
+  ta.setSelectionRange(0, 99999);
+  var ok = false;
+  try { ok = document.execCommand("copy"); } catch (e) {}
+  if (!ok && navigator.clipboard) { navigator.clipboard.writeText(ta.value); ok = true; }
+  toast(ok ? "Message copié" : "Sélectionnez le texte pour le copier");
+};
+
+var deferredPrompt = null;
+window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferredPrompt = e; document.getElementById("install-banner").hidden = false; });
+function doInstall() {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(function () { deferredPrompt = null; document.getElementById("install-banner").hidden = true; });
+  } else { toast("Menu du navigateur : « Ajouter à l'écran d'accueil »"); }
+}
+document.getElementById("btn-install").onclick = doInstall;
+document.getElementById("btn-install-2").onclick = doInstall;
+
+document.getElementById("txt-adresse").textContent = CONFIG.adresse;
+document.getElementById("txt-horaires").textContent = CONFIG.horaires;
+
+renderChips();
+renderRail();
+renderGrid();
+renderBadge();
+
+if ("serviceWorker" in navigator) { window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); }); }
+</script>
+</body>
+</html>

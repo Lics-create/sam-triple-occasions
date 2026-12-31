@@ -328,6 +328,8 @@ textarea{resize:vertical}
 </div>
 <div id="adm-boutique" hidden>
 <div class="adm-form">
+<label>Nom court (en-tête et accueil)<input id="b-nom-court" type="text" maxlength="40" placeholder="Ex. Sam Triple Occasions"></label>
+<label>Nom complet (contact et messages)<input id="b-nom" type="text" maxlength="70" placeholder="Ex. Complexe Sam Triple Occasions"></label>
 <label>Numéro WhatsApp (commandes)<input id="b-wa" type="tel" inputmode="tel" placeholder="Ex. 22990123456"></label>
 <label>Numéro de téléphone<input id="b-tel" type="tel" inputmode="tel" placeholder="Ex. +229 90 12 34 56"></label>
 <label>Adresse<input id="b-adresse" type="text" placeholder="Quartier, ville"></label>
@@ -546,7 +548,7 @@ function renderCart() {
 }
 
 function buildOrderMessage() {
-  var lines = ["Bonjour Complexe Sam Triple Occasions 👋", "", "Je souhaite commander :"];
+  var lines = ["Bonjour " + CONFIG.nom + " 👋", "", "Je souhaite commander :"];
   var keys = Object.keys(cart).filter(function (k) { return cart[k] > 0; });
   keys.forEach(function (k, i) {
     var parts = k.split("::"), p = prod(parts[0]);
@@ -603,7 +605,7 @@ document.getElementById("q-plus").onclick = function () { detailQty++; document.
 document.getElementById("detail-add").onclick = function () { addToCart(detailId, (prod(detailId).tailles ? detailSize : ""), detailQty); closeDetail(); };
 document.getElementById("detail-order").onclick = function () {
   var p = prod(detailId);
-  var m = "Bonjour Complexe Sam Triple Occasions 👋\n\nJe souhaite commander :\n• " + p.nom + (p.tailles ? " (taille " + detailSize + ")" : "") + " × " + detailQty + " — " + fmt(p.prix * detailQty) + "\n\nMerci de me confirmer la disponibilité.";
+  var m = "Bonjour " + CONFIG.nom + " 👋\n\nJe souhaite commander :\n• " + p.nom + (p.tailles ? " (taille " + detailSize + ")" : "") + " × " + detailQty + " — " + fmt(p.prix * detailQty) + "\n\nMerci de me confirmer la disponibilité.";
   closeDetail();
   waSend(m);
 };
@@ -621,7 +623,7 @@ document.getElementById("devis-form").addEventListener("submit", function (e) {
   var date = document.getElementById("devis-date").value;
   var inv = document.getElementById("devis-invites").value;
   var msg = document.getElementById("devis-msg").value.trim();
-  var lines = ["Bonjour Complexe Sam Triple Occasions 👋", "", "Je vous contacte pour un événement.", "Type : " + type];
+  var lines = ["Bonjour " + CONFIG.nom + " 👋", "", "Je vous contacte pour un événement.", "Type : " + type];
   if (date) { var d = date.split("-"); lines.push("Date : " + d[2] + "/" + d[1] + "/" + d[0]); }
   if (inv) lines.push("Invités : " + inv);
   if (msg) lines.push("Détails : " + msg);
@@ -629,7 +631,7 @@ document.getElementById("devis-form").addEventListener("submit", function (e) {
   waSend(lines.join("\n"));
 });
 
-document.getElementById("btn-wa-contact").onclick = function () { waSend("Bonjour Complexe Sam Triple Occasions 👋 J'ai une question."); };
+document.getElementById("btn-wa-contact").onclick = function () { waSend("Bonjour " + CONFIG.nom + " 👋 J'ai une question."); };
 document.getElementById("btn-call").onclick = function () { if (CONFIG.tel) { window.location.href = "tel:" + CONFIG.tel; } else { toast("Numéro de téléphone à confirmer"); } };
 document.getElementById("copy-close").onclick = function () { document.getElementById("copyui").hidden = true; };
 document.getElementById("copy-close-2").onclick = function () { document.getElementById("copyui").hidden = true; };
@@ -668,9 +670,17 @@ renderBadge();
 var STORE_KEY = "sto_data_v1";
 CONFIG.code = CONFIG.code || "SAM2026";
 CONFIG.logo = CONFIG.logo || "icons/icon-192.png";
+CONFIG.nomCourt = CONFIG.nomCourt || "Sam Triple Occasions";
+CONFIG.nom = CONFIG.nom || "Complexe Sam Triple Occasions";
 var PH = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600"><rect width="600" height="600" fill="#f2ead8"/><text x="300" y="360" font-size="200" text-anchor="middle">🛍️</text><text x="300" y="520" font-size="24" text-anchor="middle" fill="#8a7a5c" font-family="Arial">Photo à ajouter</text></svg>');
 
 function applyBoutique(){
+  var nc = CONFIG.nomCourt || "Sam Triple Occasions", nf = CONFIG.nom || "Complexe Sam Triple Occasions";
+  var tb = document.querySelector(".top-brand strong"); if (tb) tb.textContent = nc.toUpperCase();
+  var hh = document.querySelector(".hero h1"); if (hh) hh.textContent = nc;
+  var ct = document.querySelector(".contact-top strong"); if (ct) ct.textContent = nf;
+  var ah = document.querySelector(".adm-head span"); if (ah) ah.textContent = nf;
+  document.title = nf + " — Événements & Boutique";
   document.querySelector(".top-logo").src = CONFIG.logo;
   document.querySelector(".hero-emblem").src = CONFIG.logo;
   document.querySelector(".contact-logo").src = CONFIG.logo;
@@ -686,10 +696,32 @@ function loadData(){
   }
   applyBoutique();
 }
+var SYNC_CODE = "SAM2026";
+function pushRemote(){
+  try {
+    var b = { whatsapp: CONFIG.whatsapp || "", tel: CONFIG.tel || "", adresse: CONFIG.adresse || "", horaires: CONFIG.horaires || "", logo: CONFIG.logo, nomCourt: CONFIG.nomCourt, nom: CONFIG.nom };
+    fetch("/api/data", { method: "POST", headers: { "content-type": "application/json", "x-code": SYNC_CODE }, body: JSON.stringify({ boutique: b, produits: P }) }).then(function(r){ window.__stoSync = r.ok ? "ok" : ("err" + r.status); }).catch(function(){ window.__stoSync = "offline"; });
+  } catch(e) {}
+}
+function pullRemote(){
+  try {
+    fetch("/api/data", { cache: "no-store" }).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+      if (d && d.produits && d.produits.length) {
+        P = d.produits;
+        if (d.boutique) { for (var k in d.boutique) { if (d.boutique[k] || k === "whatsapp" || k === "tel") CONFIG[k] = d.boutique[k]; } }
+        try { localStorage.setItem(STORE_KEY, JSON.stringify({ boutique: d.boutique || {}, produits: P })); } catch(e) {}
+        applyBoutique(); refreshAll();
+        var au = document.getElementById("adminui");
+        if (au && !au.hidden) renderAdminList();
+      }
+    }).catch(function(){});
+  } catch(e) {}
+}
 function saveData(){
-  var b = { whatsapp: CONFIG.whatsapp || "", tel: CONFIG.tel || "", adresse: CONFIG.adresse || "", horaires: CONFIG.horaires || "", logo: CONFIG.logo, code: CONFIG.code };
+  var b = { whatsapp: CONFIG.whatsapp || "", tel: CONFIG.tel || "", adresse: CONFIG.adresse || "", horaires: CONFIG.horaires || "", logo: CONFIG.logo, code: CONFIG.code, nomCourt: CONFIG.nomCourt, nom: CONFIG.nom };
   try { localStorage.setItem(STORE_KEY, JSON.stringify({ boutique: b, produits: P })); }
   catch(e) { toast("Mémoire pleine : retirez des photos ou exportez le catalogue"); }
+  pushRemote();
 }
 function refreshAll(){ renderChips(); renderRail(); renderGrid(); renderBadge(); applyBoutique(); }
 
@@ -730,6 +762,8 @@ document.getElementById("login-btn").onclick = function(){
 };
 
 function openAdmin(){
+  document.getElementById("b-nom-court").value = CONFIG.nomCourt || "Sam Triple Occasions";
+  document.getElementById("b-nom").value = CONFIG.nom || "Complexe Sam Triple Occasions";
   document.getElementById("b-wa").value = CONFIG.whatsapp || "";
   document.getElementById("b-tel").value = CONFIG.tel || "";
   document.getElementById("b-adresse").value = CONFIG.adresse || "";
@@ -814,6 +848,8 @@ document.getElementById("b-logo").addEventListener("change", function(){
   this.value = "";
 });
 document.getElementById("b-save").onclick = function(){
+  CONFIG.nomCourt = document.getElementById("b-nom-court").value.trim() || "Sam Triple Occasions";
+  CONFIG.nom = document.getElementById("b-nom").value.trim() || "Complexe Sam Triple Occasions";
   CONFIG.whatsapp = document.getElementById("b-wa").value.replace(/[^0-9]/g, "");
   CONFIG.tel = document.getElementById("b-tel").value.trim();
   CONFIG.adresse = document.getElementById("b-adresse").value.trim() || "Abomey-Calavi, Bénin";
@@ -856,6 +892,7 @@ document.addEventListener("click", function(e){
 
 loadData();
 refreshAll();
+pullRemote();
 if (location.hash === "#vendeur") openGate();
 
 if ("serviceWorker" in navigator) { window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(reg){ try{ reg.update(); }catch(e){} }).catch(function () {}); if(navigator.serviceWorker.addEventListener){ navigator.serviceWorker.addEventListener("controllerchange",function(){ if(!window.__stoReload){ window.__stoReload=true; location.reload(); } }); } }); }

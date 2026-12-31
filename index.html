@@ -852,7 +852,7 @@ loadData();
 refreshAll();
 if (location.hash === "#vendeur") openGate();
 
-if ("serviceWorker" in navigator) { window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); }); }
+if ("serviceWorker" in navigator) { window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(reg){ try{ reg.update(); }catch(e){} }).catch(function () {}); if(navigator.serviceWorker.addEventListener){ navigator.serviceWorker.addEventListener("controllerchange",function(){ if(!window.__stoReload){ window.__stoReload=true; location.reload(); } }); } }); }
 </script>
 </body>
 </html>

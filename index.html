@@ -161,6 +161,34 @@ textarea{resize:vertical}
 #toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:11px 16px;border-radius:12px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:80;max-width:90%;text-align:center}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 .copy-msg{width:100%;border-radius:12px;border:1px solid var(--line);padding:12px;font-size:13px;background:#FDFBF6;color:var(--ink);min-height:180px;font-family:inherit}
+
+.adm-head{display:flex;flex-direction:column;margin-bottom:10px}
+.adm-head strong{font-family:Georgia,serif;font-size:20px}
+.adm-head span{font-size:12px;color:var(--muted)}
+.adm-tabs{display:flex;gap:8px;margin-bottom:12px}
+.adm-tabs button{flex:1;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px;font-weight:700;font-family:inherit;font-size:13px}
+.adm-tabs button.active{background:var(--ink);color:var(--gold2);border-color:var(--ink)}
+.adm-item{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px;margin-top:8px}
+.adm-item img{width:52px;height:52px;border-radius:10px;object-fit:cover;background:#f4efe4}
+.adm-item .ai-main{flex:1;min-width:0}
+.adm-item .ai-name{font-size:13.5px;font-weight:700}
+.adm-item .ai-meta{font-size:11.5px;color:var(--muted)}
+.adm-item button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 8px;font-size:12px;font-weight:700;font-family:inherit}
+.adm-item button.del{color:#b3261e}
+#adm-list{margin-bottom:14px}
+.adm-form{display:flex;flex-direction:column;gap:10px}
+.adm-form label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:600;color:#4b4334}
+.adm-row{display:flex;gap:10px}
+.adm-row label{flex:1}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap}
+.thumb{position:relative}
+.thumb img{width:74px;height:74px;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:#f4efe4}
+.thumb button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:0;background:#b3261e;color:#fff;font-size:12px;line-height:1}
+.adm-check{flex-direction:row !important;align-items:center;gap:8px;font-size:13px;font-weight:600}
+.adm-check input{width:18px;height:18px}
+.adm-note{font-size:11.5px;color:#5c4a1c;background:#F7EFD8;border:1px solid #e7d7a8;border-radius:12px;padding:10px 12px;display:block}
+.adm-btns{display:flex;gap:8px;margin-top:6px}
+.adm-btns .btn{flex:1}
 </style>
 </head>
 <body>
@@ -236,6 +264,7 @@ textarea{resize:vertical}
 </div>
 <div class="contact-actions"><button class="btn btn-wa" id="btn-wa-contact">WhatsApp</button><button class="btn btn-dark" id="btn-call">Appeler</button></div>
 <div class="block card install-help"><h2>Installer l'application</h2><p><strong>Android :</strong> menu ⋮ du navigateur, puis « Ajouter à l'écran d'accueil » ou « Installer l'application ».</p><p><strong>iPhone :</strong> bouton Partager, puis « Sur l'écran d'accueil ».</p><button class="btn btn-dark" id="btn-install-2">Installer maintenant</button></div>
+<button class="link" id="open-admin" style="display:block;margin:6px auto 0">Espace vendeur</button>
 <p class="foot-note">Application créée par LICS PROD.</p>
 </section>
 </main>
@@ -271,6 +300,65 @@ textarea{resize:vertical}
 <textarea class="copy-msg" id="copy-text" readonly></textarea>
 <div class="detail-actions"><button class="btn btn-gold" id="copy-btn">Copier le message</button><button class="btn btn-ghost" id="copy-close-2">Fermer</button></div>
 </div></div></div>
+
+<div class="overlay" id="loginui" hidden><div class="sheet">
+<div class="sheet-bar"><button id="login-close" aria-label="Fermer">←</button><span>Espace vendeur</span></div>
+<div class="sheet-body">
+<h2>Connexion vendeur</h2>
+<p>Cet espace sert uniquement au gérant de la boutique : ajouter des produits, changer les photos et les prix.</p>
+<label class="name-field">Code vendeur<input id="login-code" type="password" inputmode="text" placeholder="Votre code" autocomplete="off"></label>
+<div class="detail-actions"><button class="btn btn-gold" id="login-btn">Se connecter</button></div>
+</div></div></div>
+
+<div class="overlay" id="adminui" hidden><div class="sheet">
+<div class="sheet-bar"><button id="admin-close" aria-label="Fermer">←</button><span>Espace vendeur</span></div>
+<div class="sheet-body">
+<div class="adm-head"><strong>Ma boutique</strong><span>Complexe Sam Triple Occasions</span></div>
+<div class="adm-tabs"><button data-atab="produits" class="active">Produits</button><button data-atab="boutique">Infos &amp; logo</button></div>
+<div id="adm-produits">
+<button class="btn btn-gold" id="adm-add" style="width:100%">+ Ajouter un produit</button>
+<div id="adm-list"></div>
+<div class="adm-note">Le client, lui, voit seulement les produits et remplit son panier. Il ne peut rien modifier.</div>
+</div>
+<div id="adm-boutique" hidden>
+<div class="adm-form">
+<label>Numéro WhatsApp (commandes)<input id="b-wa" type="tel" inputmode="tel" placeholder="Ex. 22990123456"></label>
+<label>Numéro de téléphone<input id="b-tel" type="tel" inputmode="tel" placeholder="Ex. +229 90 12 34 56"></label>
+<label>Adresse<input id="b-adresse" type="text" placeholder="Quartier, ville"></label>
+<label>Horaires<input id="b-horaires" type="text" placeholder="Ex. Lundi – Samedi : 8h – 20h"></label>
+<label>Photo de profil / logo<input id="b-logo" type="file" accept="image/*"></label>
+<div class="thumbs" id="b-logolist"></div>
+<label>Code vendeur (à garder secret)<input id="b-code" type="text" autocomplete="off"></label>
+<button class="btn btn-gold" id="b-save">Enregistrer les informations</button>
+</div>
+<div class="adm-btns" style="margin-top:14px"><button class="btn btn-ghost" id="adm-export">Exporter le catalogue</button><label class="btn btn-ghost" style="margin:0">Importer<input id="adm-import" type="file" accept="application/json" hidden></label></div>
+<p class="form-note" style="margin-top:8px">Les modifications sont enregistrées sur cet appareil. L'export produit un fichier catalogue à me renvoyer pour publier la version en ligne.</p>
+</div>
+</div></div></div>
+
+<div class="overlay" id="editor" hidden><div class="sheet">
+<div class="sheet-bar"><button id="ed-close" aria-label="Fermer">←</button><span id="ed-title">Produit</span></div>
+<div class="sheet-body">
+<div class="adm-form">
+<label>Nom du produit<input id="ed-nom" type="text" placeholder="Ex. Robe longue fleurie"></label>
+<div class="adm-row">
+<label>Catégorie<select id="ed-cat"><option value="femme">Mode femme</option><option value="homme">Mode homme</option><option value="chaussures">Chaussures</option><option value="accessoires">Sacs &amp; accessoires</option><option value="maison">Maison</option></select></label>
+<label>Prix en FCFA<input id="ed-prix" type="number" min="0" inputmode="numeric" placeholder="12000"></label>
+</div>
+<div class="adm-row">
+<label>Ancien prix (facultatif)<input id="ed-ancien" type="number" min="0" inputmode="numeric"></label>
+<label>Étiquette<select id="ed-badge"><option value="">Aucune</option><option value="NOUVEAU">NOUVEAU</option><option value="PROMO">PROMO</option></select></label>
+</div>
+<label>Tailles (séparées par des virgules, facultatif)<input id="ed-tailles" type="text" placeholder="S, M, L, XL"></label>
+<label>Description<input id="ed-desc" type="text" placeholder="Matière, coupe, détails..."></label>
+<label>Photos du produit<input id="ed-photos" type="file" accept="image/*" multiple></label>
+<div class="thumbs" id="ed-photolist"></div>
+<label>Lien de la vidéo (facultatif)<input id="ed-video" type="text" placeholder="https://..."></label>
+<label class="adm-check"><input id="ed-dispo" type="checkbox" checked> Produit disponible</label>
+<div class="adm-btns"><button class="btn btn-gold" id="ed-save">Enregistrer le produit</button><button class="btn btn-ghost" id="ed-cancel">Annuler</button></div>
+</div>
+</div></div></div>
+
 <div id="toast"></div>
 <script>
 var CONFIG = { whatsapp: "", tel: "", adresse: "Abomey-Calavi, Bénin", horaires: "Lundi – Samedi : 8h – 20h" };
@@ -568,6 +656,201 @@ renderChips();
 renderRail();
 renderGrid();
 renderBadge();
+
+
+// ---------- ESPACE VENDEUR ----------
+var STORE_KEY = "sto_data_v1";
+CONFIG.code = CONFIG.code || "SAM2026";
+CONFIG.logo = CONFIG.logo || "icons/icon-192.png";
+var PH = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600"><rect width="600" height="600" fill="#f2ead8"/><text x="300" y="360" font-size="200" text-anchor="middle">🛍️</text><text x="300" y="520" font-size="24" text-anchor="middle" fill="#8a7a5c" font-family="Arial">Photo à ajouter</text></svg>');
+
+function applyBoutique(){
+  document.querySelector(".top-logo").src = CONFIG.logo;
+  document.querySelector(".hero-emblem").src = CONFIG.logo;
+  document.querySelector(".contact-logo").src = CONFIG.logo;
+  document.getElementById("txt-adresse").textContent = CONFIG.adresse;
+  document.getElementById("txt-horaires").textContent = CONFIG.horaires;
+}
+function loadData(){
+  var d = null;
+  try { d = JSON.parse(localStorage.getItem(STORE_KEY) || "null"); } catch(e) {}
+  if (d && d.produits && d.produits.length) {
+    P = d.produits;
+    if (d.boutique) { for (var k in d.boutique) { if (d.boutique[k] || k === "whatsapp" || k === "tel") CONFIG[k] = d.boutique[k]; } }
+  }
+  applyBoutique();
+}
+function saveData(){
+  var b = { whatsapp: CONFIG.whatsapp || "", tel: CONFIG.tel || "", adresse: CONFIG.adresse || "", horaires: CONFIG.horaires || "", logo: CONFIG.logo, code: CONFIG.code };
+  try { localStorage.setItem(STORE_KEY, JSON.stringify({ boutique: b, produits: P })); }
+  catch(e) { toast("Mémoire pleine : retirez des photos ou exportez le catalogue"); }
+}
+function refreshAll(){ renderChips(); renderRail(); renderGrid(); renderBadge(); applyBoutique(); }
+
+function compressImage(file, max, cb){
+  var r = new FileReader();
+  r.onload = function(){
+    var img = new Image();
+    img.onload = function(){
+      var w = img.width, h = img.height;
+      if (w > h && w > max) { h = Math.round(h * max / w); w = max; }
+      else if (h >= w && h > max) { w = Math.round(w * max / h); h = max; }
+      var c = document.createElement("canvas"); c.width = w; c.height = h;
+      c.getContext("2d").drawImage(img, 0, 0, w, h);
+      cb(c.toDataURL("image/jpeg", 0.72));
+    };
+    img.src = r.result;
+  };
+  r.readAsDataURL(file);
+}
+
+var isAdmin = false;
+try { isAdmin = sessionStorage.getItem("sto_admin") === "1"; } catch(e) {}
+function openGate(){
+  if (isAdmin) { openAdmin(); }
+  else { document.getElementById("loginui").hidden = false; }
+}
+document.getElementById("open-admin").onclick = openGate;
+document.getElementById("login-close").onclick = function(){ document.getElementById("loginui").hidden = true; };
+document.getElementById("loginui").addEventListener("click", function(e){ if (e.target === this) this.hidden = true; });
+document.getElementById("login-btn").onclick = function(){
+  if (document.getElementById("login-code").value.trim() === CONFIG.code) {
+    isAdmin = true;
+    try { sessionStorage.setItem("sto_admin", "1"); } catch(e) {}
+    document.getElementById("login-code").value = "";
+    document.getElementById("loginui").hidden = true;
+    openAdmin();
+  } else { toast("Code incorrect"); }
+};
+
+function openAdmin(){
+  document.getElementById("b-wa").value = CONFIG.whatsapp || "";
+  document.getElementById("b-tel").value = CONFIG.tel || "";
+  document.getElementById("b-adresse").value = CONFIG.adresse || "";
+  document.getElementById("b-horaires").value = CONFIG.horaires || "";
+  document.getElementById("b-code").value = CONFIG.code;
+  document.getElementById("b-logolist").innerHTML = '<div class="thumb"><img src="' + CONFIG.logo + '"></div>';
+  renderAdminList();
+  document.getElementById("adminui").hidden = false;
+}
+document.getElementById("admin-close").onclick = function(){ document.getElementById("adminui").hidden = true; refreshAll(); };
+document.getElementById("adminui").addEventListener("click", function(e){ if (e.target === this) { this.hidden = true; refreshAll(); } });
+document.querySelectorAll(".adm-tabs button").forEach(function(b){
+  b.onclick = function(){
+    document.querySelectorAll(".adm-tabs button").forEach(function(x){ x.classList.toggle("active", x === b); });
+    var t = b.getAttribute("data-atab");
+    document.getElementById("adm-produits").hidden = t !== "produits";
+    document.getElementById("adm-boutique").hidden = t !== "boutique";
+  };
+});
+
+function renderAdminList(){
+  var box = document.getElementById("adm-list");
+  box.innerHTML = P.map(function(p){
+    return '<div class="adm-item"><img src="' + p.imgs[0] + '" alt=""><div class="ai-main"><div class="ai-name">' + p.nom + '</div><div class="ai-meta">' + fmt(p.prix) + ' · ' + (p.dispo === false ? "indisponible" : "disponible") + '</div></div><button data-edit="' + p.id + '">Modifier</button><button class="del" data-delprod="' + p.id + '">Retirer</button></div>';
+  }).join("") || '<p class="adm-note" style="margin-top:10px">Aucun produit pour le moment.</p>';
+}
+
+var editId = null, editImgs = [];
+function openEditor(id){
+  var p = id ? prod(id) : null;
+  editId = id || null;
+  document.getElementById("ed-title").textContent = p ? "Modifier le produit" : "Nouveau produit";
+  document.getElementById("ed-nom").value = p ? p.nom : "";
+  document.getElementById("ed-cat").value = p ? p.cat : "femme";
+  document.getElementById("ed-prix").value = p ? p.prix : "";
+  document.getElementById("ed-ancien").value = p && p.ancien ? p.ancien : "";
+  document.getElementById("ed-badge").value = p && p.badge ? p.badge : "";
+  document.getElementById("ed-tailles").value = p && p.tailles ? p.tailles.join(", ") : "";
+  document.getElementById("ed-desc").value = p ? p.desc : "";
+  document.getElementById("ed-dispo").checked = p ? p.dispo !== false : true;
+  document.getElementById("ed-video").value = p && p.video && p.video.indexOf("data:") !== 0 ? p.video : "";
+  editImgs = p && p.imgs ? p.imgs.slice() : [];
+  renderEditImgs();
+  document.getElementById("editor").hidden = false;
+}
+function renderEditImgs(){
+  var box = document.getElementById("ed-photolist");
+  if (!editImgs.length) { box.innerHTML = '<span class="adm-note">Aucune photo pour le moment : choisissez des photos depuis votre téléphone.</span>'; return; }
+  box.innerHTML = editImgs.map(function(s, i){ return '<div class="thumb"><img src="' + s + '" alt=""><button data-rmimg="' + i + '">✕</button></div>'; }).join("");
+}
+document.getElementById("adm-add").onclick = function(){ openEditor(null); };
+document.getElementById("ed-close").onclick = function(){ document.getElementById("editor").hidden = true; };
+document.getElementById("ed-cancel").onclick = function(){ document.getElementById("editor").hidden = true; };
+document.getElementById("editor").addEventListener("click", function(e){ if (e.target === this) this.hidden = true; });
+document.getElementById("ed-photos").addEventListener("change", function(){
+  var files = Array.prototype.slice.call(this.files || []);
+  files.forEach(function(f){ compressImage(f, 760, function(data){ editImgs.push(data); renderEditImgs(); }); });
+  this.value = "";
+});
+document.getElementById("ed-save").onclick = function(){
+  var nom = document.getElementById("ed-nom").value.trim();
+  var prix = parseInt(document.getElementById("ed-prix").value, 10);
+  if (!nom) { toast("Indiquez le nom du produit"); return; }
+  if (!prix || prix < 0) { toast("Indiquez un prix"); return; }
+  var tl = document.getElementById("ed-tailles").value.split(",").map(function(x){ return x.trim(); }).filter(function(x){ return x; });
+  var badge = document.getElementById("ed-badge").value;
+  var obj = { id: editId || ("p" + Date.now()), nom: nom, cat: document.getElementById("ed-cat").value, prix: prix, imgs: editImgs.length ? editImgs : [PH], desc: document.getElementById("ed-desc").value.trim(), dispo: document.getElementById("ed-dispo").checked };
+  if (badge) { obj.badge = badge; if (badge === "PROMO") obj.promo = true; }
+  var anc = parseInt(document.getElementById("ed-ancien").value, 10); if (anc) obj.ancien = anc;
+  if (tl.length) obj.tailles = tl;
+  var v = document.getElementById("ed-video").value.trim(); if (v) obj.video = v;
+  if (editId) { for (var i = 0; i < P.length; i++) { if (P[i].id === editId) P[i] = obj; } }
+  else { P.unshift(obj); }
+  saveData(); refreshAll(); renderAdminList();
+  document.getElementById("editor").hidden = true;
+  toast("Produit enregistré");
+};
+
+document.getElementById("b-logo").addEventListener("change", function(){
+  var f = this.files && this.files[0]; if (!f) return;
+  compressImage(f, 400, function(data){ CONFIG.logo = data; document.getElementById("b-logolist").innerHTML = '<div class="thumb"><img src="' + data + '"></div>'; });
+  this.value = "";
+});
+document.getElementById("b-save").onclick = function(){
+  CONFIG.whatsapp = document.getElementById("b-wa").value.replace(/[^0-9]/g, "");
+  CONFIG.tel = document.getElementById("b-tel").value.trim();
+  CONFIG.adresse = document.getElementById("b-adresse").value.trim() || "Abomey-Calavi, Bénin";
+  CONFIG.horaires = document.getElementById("b-horaires").value.trim();
+  var c = document.getElementById("b-code").value.trim(); if (c) CONFIG.code = c;
+  saveData(); refreshAll();
+  document.getElementById("row-adresse").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONFIG.adresse);
+  toast("Informations enregistrées");
+};
+document.getElementById("adm-export").onclick = function(){
+  var b = new Blob([JSON.stringify({ boutique: CONFIG, produits: P }, null, 1)], { type: "application/json" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(b); a.download = "catalogue-sam-triple.json";
+  document.body.appendChild(a); a.click(); a.remove();
+};
+document.getElementById("adm-import").addEventListener("change", function(){
+  var f = this.files && this.files[0]; if (!f) return;
+  var r = new FileReader();
+  r.onload = function(){
+    try {
+      var d = JSON.parse(r.result);
+      if (d.produits && d.produits.length) { P = d.produits; if (d.boutique) { for (var k in d.boutique) CONFIG[k] = d.boutique[k]; } saveData(); refreshAll(); renderAdminList(); openAdmin(); toast("Catalogue importé"); }
+      else toast("Fichier non reconnu");
+    } catch(e) { toast("Fichier non reconnu"); }
+  };
+  r.readAsText(f);
+  this.value = "";
+});
+
+document.addEventListener("click", function(e){
+  var el;
+  if ((el = e.target.closest("[data-edit]"))) { openEditor(el.getAttribute("data-edit")); return; }
+  if ((el = e.target.closest("[data-delprod]"))) {
+    var id = el.getAttribute("data-delprod");
+    if (confirm("Retirer ce produit de la boutique ?")) { P = P.filter(function(p){ return p.id !== id; }); saveData(); refreshAll(); renderAdminList(); }
+    return;
+  }
+  if ((el = e.target.closest("[data-rmimg]"))) { editImgs.splice(parseInt(el.getAttribute("data-rmimg"), 10), 1); renderEditImgs(); return; }
+});
+
+loadData();
+refreshAll();
+if (location.hash === "#vendeur") openGate();
 
 if ("serviceWorker" in navigator) { window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); }); }
 </script>

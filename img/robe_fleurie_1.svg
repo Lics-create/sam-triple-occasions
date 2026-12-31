@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdf1f4"/><stop offset="1" stop-color="#f7d9e0"/></linearGradient></defs>
+<rect width="600" height="600" fill="url(#g)"/>
+<circle cx="300" cy="270" r="170" fill="#ffffff" opacity="0.55"/>
+<text x="300" y="345" font-size="210" text-anchor="middle" font-family="'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif">👗</text>
+<text x="300" y="500" font-size="26" text-anchor="middle" fill="#b3325a" opacity="0.8" font-family="Arial, sans-serif" font-weight="700" letter-spacing="2">ROBE FLEURIE</text>
+<text x="300" y="540" font-size="22" text-anchor="middle" fill="#b3325a" opacity="0.65" font-family="Arial, sans-serif">Photo de démonstration</text>
+</svg>
